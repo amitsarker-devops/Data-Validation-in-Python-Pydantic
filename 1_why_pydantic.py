@@ -1,3 +1,5 @@
+# Type Validation in Python
+
 def insert_patient_data(name, age):
     
     print(f"Inserting patient data: Name={name}, Age={age}")
@@ -25,7 +27,7 @@ insert_student_data("Alice Smith", 22)  # This will work correctly
 # If we try to pass an incorrect type, it will raise a TypeError at runtime.
 # And, Type hinting alone does not enforce type checking at runtime; it is mainly for static analysis and documentation purposes.
 
-# ---------------------------------------------------
+# ----------------------------------------------------------------------------------------------------------------------------------------------
 
 def insert_employee_data(name: str, age: int):
     
@@ -39,3 +41,39 @@ insert_employee_data("Bob Johnson", 45)  # This will work correctly
 # But this approach can become cumbersome and repetitive, especially when dealing with multiple functions and complex data structures.
 # Not scaleable for larger applications with many functions and data structures.
 
+def update_employee_data(name: str, age: int):
+    if type(name) == str and type(age) == int:
+        print(f"Updating employee data: Name={name}, Age={age}")
+    else:
+        raise TypeError("Invalid data types: Name must be a string and Age must be an integer.")
+    
+update_employee_data("Charlie Brown", 38)  # This will work correctly
+
+# We are writing same type checking logic in multiple functions, which is not efficient and can lead to code duplication.
+# If we add more employee data, we would have to repeat the same type checking logic in each function -
+# which is not efficient and can lead to code duplication.
+
+#------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Data validation in Python
+
+# Data validation is the process of ensuring that the input data meets certain criteria before it is processed or stored.
+
+def insert_patient_data_with_validation(name: str, age: int):
+    if not isinstance(name, str):
+        raise ValueError("Name must be a string.")
+    if not isinstance(age, int):
+        raise ValueError("Age must be an integer.")
+    
+    print(f"Inserting patient data: Name={name}, Age={age}")
+    
+insert_patient_data_with_validation("David Lee", 29)  # This will work correctly
+
+# Each variable requires its own validation logic, which can become repetitive and error-prone as the number of variables increases.
+
+#------------------------------------------------------------------------------------------------------------------------------------------------
+
+'''
+Here, we are required to write a lot of boilerplate code manually just to create a single production-grade function.
+And, here comes pydantic!!
+'''
